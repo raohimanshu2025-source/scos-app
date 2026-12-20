@@ -25,3 +25,6 @@ npm run check:screens              # screenshots of every screen + accessibility
 
 ## Android test app (APK)
 GitHub builds it (`.github/workflows/android.yml`, Capacitor 8, copied from RozanaPay). Every PR gets the APK as a build artifact; every change on `main` puts `My-Kanpur-test.apk` on the **android-test** release page. Install it on a phone (allow "install unknown apps"). In the app, voice uses Android's own speech service and voice (`@capacitor-community/speech-recognition`, `text-to-speech`), because the Android WebView has no Web Speech API. Icons/splash: `native-res/android/res/` (made with `@capacitor/assets` from the purple node icon).
+
+## Website link (Cloudflare, same as RozanaPay)
+`wrangler.jsonc` is ready. In the Cloudflare dashboard: Workers & Pages → Create → Import a repository → `scos-app`, build command `npm run build`, deploy command `npx wrangler deploy`. Every change on `main` then deploys to `https://my-kanpur.<your-subdomain>.workers.dev`.
