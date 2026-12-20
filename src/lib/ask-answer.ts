@@ -1,15 +1,19 @@
 // Builds the spoken / shown answer for a parsed question, and the screen to open.
-// Every city number is DEMO and every such answer says so.
+// Every city number is DEMO and every such answer says so, except weather and air when a real
+// Open-Meteo estimate is available (passed in as `feed`); those answers name the source and time.
 import type { Intent } from "./ask.ts";
 import { t, pick } from "./i18n.ts";
 import { HOSPITALS, POWER_CUTS, WATER_TIMES, AIR, RAIN, ROADS, DRAINS, BUSES, WASTE, GRIEVANCES, bedsFreeTotal, areaById } from "./city-data.ts";
 import { DATASETS, providerById } from "./catalogue.ts";
+import { type CityNow, feedClock, rainKey } from "./real-feed.ts";
+import { aqiLevelKey } from "./aqi.ts";
 
 export type Answer = { text: string; route?: string; understood: boolean };
 
-export function answer(intent: Intent): Answer {
+export function answer(intent: Intent, feed: CityNow | null = null): Answer {
   const demo = t("ask.demoSuffix");
   const city = (focus: string, text: string, extra = ""): Answer => ({ understood: true, route: `/city?focus=${focus}${extra}`, text: `${text} ${demo}` });
+  const real = (focus: string, text: string): Answer => ({ understood: true, route: `/city?focus=${focus}`, text: `${text} ${t("ask.realSuffix", { time: feedClock(feed!.at) })}` });
   switch (intent.kind) {
     case "beds": {
       if (intent.hospital) {
@@ -30,8 +34,12 @@ export function answer(intent: Intent): Answer {
       return city("power", t("ask.power", { n: POWER_CUTS.length, list }));
     }
     case "water": return city("water", t("ask.water", { times: pick(WATER_TIMES) }));
-    case "air": return city("air", t("ask.air", { aqi: AIR.aqi, level: pick(AIR.level) }));
-    case "rain": return city("rain", t("ask.rain", { what: pick(RAIN) }));
+    case "air":
+      if (feed) return real("air", t("ask.airReal", { aqi: feed.aqi, level: t(aqiLevelKey(feed.aqi)) }));
+      return city("air", t("ask.air", { aqi: AIR.aqi, level: pick(AIR.level) }));
+    case "rain":
+      if (feed) return real("rain", t("ask.rainReal", { temp: feed.tempC, rain: t(rainKey(feed.rainChance), { p: feed.rainChance }) }));
+      return city("rain", t("ask.rain", { what: pick(RAIN) }));
     case "roads": return city("roads", t("ask.roads", { n: ROADS.length, list: ROADS.map((r) => `${pick(r.road)} (${pick(r.reason)})`).join(", ") }));
     case "drains": {
       const top = [...DRAINS].sort((a, b) => b.levelPct - a.levelPct)[0];

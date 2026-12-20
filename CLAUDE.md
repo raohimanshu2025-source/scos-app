@@ -12,6 +12,7 @@ Look and checks copy the RozanaPay app (repo `raohimanshu2025-source/daily-flow`
 ## Rules
 1. Prototype with demo data. Never write live, official, certified or government-approved. The demo banner stays on every screen.
 2. Every city number is demo; any spoken or shown number says "demo". Hospital names are real, counts are examples.
+   Only exception (owner chose 21 Dec 2026): weather + air from Open-Meteo (`src/lib/real-feed.ts`), shown as "real estimate" with source and time, model estimate (not CPCB), approximate AQI. If the fetch fails they fall back to demo, marked demo. Area AQI values stay demo.
 3. No logos or emblems of any government body.
 4. Every user-visible string in Hindi and English in `src/lib/i18n.ts` (one line per key). Data names are `{en, hi}` pairs.
 5. No text under 11 px; tap targets at least 44 px (`min-h-11`, `w-11 h-11`); zoom allowed. Use colour tokens, not hex.

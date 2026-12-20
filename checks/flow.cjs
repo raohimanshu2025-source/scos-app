@@ -44,6 +44,44 @@ const nav = { waitUntil: 'commit' };
   assert.ok(p.url().endsWith('/data/cctv-junctions'));
   ok('official can open a confidential catalogue item');
 
+
+  // Real weather + air: Open-Meteo answers are faked here so the check does not depend on the network.
+  const hours = Array.from({ length: 48 }, (_, i) => `2026-12-${20 + Math.floor(i / 24)}T${String(i % 24).padStart(2, '0')}:00`);
+  const fake = {
+    'api.open-meteo.com': { current: { time: '2026-12-21T03:45', temperature_2m: 9.6, relative_humidity_2m: 88, precipitation: 0, weather_code: 45 }, daily: { precipitation_probability_max: [70], precipitation_sum: [2.4] } },
+    'air-quality-api.open-meteo.com': { current: { time: '2026-12-21T03:00', pm2_5: 120, pm10: 180 }, hourly: { time: hours, pm2_5: hours.map(() => 75), pm10: hours.map(() => 150) } },
+  };
+  const real = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  real.on('pageerror', (e) => errors.push(e.message));
+  await real.route(/open-meteo\.com/, (r) => r.fulfill({ json: fake[new URL(r.request().url()).host], headers: { 'access-control-allow-origin': '*' } }));
+  await real.goto(BASE + '/');
+  await real.getByRole('button', { name: /मैं कानपुर में/ }).click();
+  await real.goto(BASE + '/city?focus=air');
+  await real.getByText('AQI ~151, मध्यम').first().waitFor();
+  assert.ok(await real.getByText(/Open-Meteo का असली अनुमान, 03:45/).first().isVisible());
+  assert.ok(await real.getByText('इलाके (डेमो)').isVisible());
+  await real.getByText(/आज बारिश की संभावना \(70%\)/).first().waitFor();
+  ok('City shows real Open-Meteo weather + air with source and time; area values stay demo');
+
+  await real.goto(BASE + '/ask');
+  await real.getByPlaceholder('या लिखकर पूछें').fill('हवा कैसी है');
+  await real.getByRole('button', { name: 'पूछें' }).click();
+  await real.waitForURL('**/city?focus=air', nav);
+  const said = await real.getByText(/लगभग 151/).first().innerText();
+  assert.match(said, /असली अनुमान/);
+  assert.doesNotMatch(said, /डेमो अंक/);
+  ok('asking about air answers with the real estimate and names the source');
+
+  const off = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  off.on('pageerror', (e) => errors.push(e.message));
+  await off.route(/open-meteo\.com/, (r) => r.abort());
+  await off.goto(BASE + '/');
+  await off.getByRole('button', { name: /मैं कानपुर में/ }).click();
+  await off.goto(BASE + '/city?focus=air');
+  await off.getByText('182, मध्यम').first().waitFor();
+  assert.equal(await off.getByText('असली अनुमान').count(), 0);
+  ok('when Open-Meteo cannot be reached, weather + air fall back to demo, marked demo');
+
   assert.deepEqual(errors, []);
   ok('no page errors');
   await browser.close();

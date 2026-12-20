@@ -11,6 +11,7 @@ All data in the app is **demo data**. Nothing is live, nothing is official.
 |---|---|---|
 | Two doors (resident / official) | Consumers vs providers of city data | BIS-07, BIS-17, BIS-18 (Table 1 roles) |
 | Know your city (10 tiles) and City screen | Residents see data the departments publish: beds, power cuts, water, air, weather, roads, drains, buses, garbage, complaints | COS-06 (service delivery layer: citizen apps), COS-16 to COS-21 (air, transit, solid waste, flood, weather, grievance), BIS-16 (open data through open APIs) |
+| Real weather + air (Open-Meteo) | First real outside source: a public open API read by the app, shown with its source, time and licence; falls back to demo if unreachable | BIS-16 (open data through open APIs), COS-16 (air), COS-20 (weather). Model estimate, not a department feed, so it does not test the data exchange itself |
 | "From: department" line on every item | The custodian (provider) of each dataset is named | BIS-01, BIS-17 |
 | Alerts + alert detail | Alerts derived from a dataset by a rule in the intelligence layer; a person checks before sending | COS-02, COS-06, COS-16 (air alerts), COS-19 (flood alerts, drain levels) |
 | Open data (resident) / Catalogue (official) | List, search (Hindi + English, department), filter by label | BIS-01, BIS-27, BIS-34, BIS-42, BIS-98 |

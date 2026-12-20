@@ -11,12 +11,19 @@ const official = ['/home', '/alerts', '/alerts/A1', '/data', '/data/cctv-junctio
   const browser = await chromium.launch();
   const report = [];
   const errors = [];
+  const hours = Array.from({ length: 48 }, (_, i) => `2026-12-${20 + Math.floor(i / 24)}T${String(i % 24).padStart(2, '0')}:00`);
+  const FAKE_FEED = {
+    'api.open-meteo.com': { current: { time: '2026-12-21T03:45', temperature_2m: 9.6, relative_humidity_2m: 88 }, daily: { precipitation_probability_max: [20], precipitation_sum: [0] } },
+    'air-quality-api.open-meteo.com': { current: { time: '2026-12-21T03:00' }, hourly: { time: hours, pm2_5: hours.map(() => 75), pm10: hours.map(() => 150) } },
+  };
   const run = async (role, lang, theme, routes, scale) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale, locale: lang === 'hi' ? 'hi-IN' : 'en-IN' });
     await ctx.addInitScript(([r, l, th]) => {
       if (r) localStorage.setItem('mykanpur_role', r); else localStorage.removeItem('mykanpur_role');
       localStorage.setItem('mykanpur_lang', l); localStorage.setItem('mykanpur_theme', th);
     }, [role, lang, theme]);
+    // Fixed Open-Meteo answers, so screens show the real weather + air layout without the network.
+    await ctx.route(/open-meteo\.com/, (rt) => rt.fulfill({ json: FAKE_FEED[new URL(rt.request().url()).host], headers: { 'access-control-allow-origin': '*' } }));
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(`${role} ${lang} ${page.url()}: ${e.message}`));
     page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(`${role} ${lang} console: ${m.text()}`); });
