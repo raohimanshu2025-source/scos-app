@@ -1,0 +1,13 @@
+{
+  "name": "My Kanpur (prototype)",
+  "short_name": "My Kanpur",
+  "description": "Kanpur city information for residents and a data exchange console for officials. Prototype with demo data.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ff",
+  "theme_color": "#7c3bed",
+  "lang": "hi",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

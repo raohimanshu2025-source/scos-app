@@ -1,0 +1,295 @@
+// Hindi / English text for every screen. Keep each entry on one line: tests/i18n.test.mts reads this file.
+export type Language = 'en' | 'hi';
+
+const translations = {
+  'app.name': { en: 'My Kanpur', hi: 'मेरा कानपुर' },
+  'app.tagline': { en: 'Your city, in simple words', hi: 'आपका शहर, आसान भाषा में' },
+  'demo.banner': { en: 'Prototype · demo data · not an official government app', hi: 'प्रोटोटाइप · डेमो डेटा · सरकारी ऐप नहीं' },
+  'common.opening': { en: 'Opening…', hi: 'खुल रहा है…' },
+  'common.seeAll': { en: 'See all', hi: 'सभी देखें' },
+  'common.switchUser': { en: 'Switch user', hi: 'उपयोगकर्ता बदलें' },
+  'common.switchLang': { en: 'Change language', hi: 'भाषा बदलें' },
+  'common.switchTheme': { en: 'Dark or light mode', hi: 'डार्क या लाइट मोड' },
+  'common.call': { en: 'Call', hi: 'कॉल करें' },
+  'common.close': { en: 'Close', hi: 'बंद करें' },
+  'common.back': { en: 'Back', hi: 'वापस' },
+  'common.demo': { en: 'DEMO', hi: 'डेमो' },
+  'common.from': { en: 'From: {dept}', hi: 'स्रोत: {dept}' },
+  'common.every': { en: 'Updated every {n} min', hi: 'हर {n} मिनट में अपडेट' },
+  'common.everyDay': { en: 'Updated daily', hi: 'रोज़ अपडेट' },
+  'common.live': { en: 'Continuous stream', hi: 'लगातार स्ट्रीम' },
+  'err.title': { en: 'Something went wrong', hi: 'कुछ गड़बड़ हो गई' },
+  'err.body': { en: 'Please open the app again.', hi: 'कृपया ऐप फिर से खोलें।' },
+  'err.home': { en: 'Go to start', hi: 'शुरू पर जाएँ' },
+
+  'welcome.f1': { en: 'Free hospital beds, power cuts, water times', hi: 'अस्पताल में खाली बेड, बिजली कटौती, पानी का समय' },
+  'welcome.f2': { en: 'City alerts for floods, air and more', hi: 'बाढ़, हवा और बाकी चीज़ों के अलर्ट' },
+  'welcome.f3': { en: 'Ask by voice in Hindi or English', hi: 'हिंदी या अंग्रेज़ी में बोलकर पूछें' },
+  'welcome.who': { en: 'Who are you?', hi: 'आप कौन हैं?' },
+  'welcome.resident': { en: 'I live in Kanpur', hi: 'मैं कानपुर में रहता/रहती हूँ' },
+  'welcome.residentHint': { en: 'City info, alerts, emergency numbers', hi: 'शहर की जानकारी, अलर्ट, आपातकालीन नंबर' },
+  'welcome.official': { en: 'I am an official', hi: 'मैं अधिकारी हूँ' },
+  'welcome.officialHint': { en: 'Data catalogue, access requests, audit (demo)', hi: 'डेटा कैटलॉग, अनुमति अनुरोध, ऑडिट (डेमो)' },
+  'welcome.note': { en: 'Demo entry, no password. Built from two public documents: the BIS Data Exchange Reference Architecture (2019 draft) and the City OS and City Intelligence Layer white paper (2023). Not run by any government department.', hi: 'डेमो प्रवेश, पासवर्ड नहीं। दो सार्वजनिक दस्तावेज़ों से बना: BIS डेटा एक्सचेंज रेफ़रेंस आर्किटेक्चर (2019 ड्राफ़्ट) और सिटी OS व सिटी इंटेलिजेंस लेयर व्हाइट पेपर (2023)। किसी सरकारी विभाग द्वारा नहीं चलाया जाता।' },
+
+  'nav.home': { en: 'Home', hi: 'होम' },
+  'nav.alerts': { en: 'Alerts', hi: 'अलर्ट' },
+  'nav.city': { en: 'City', hi: 'शहर' },
+  'nav.data': { en: 'Open data', hi: 'खुला डेटा' },
+  'nav.help': { en: 'Help', hi: 'मदद' },
+  'nav.catalogue': { en: 'Catalogue', hi: 'कैटलॉग' },
+  'nav.access': { en: 'Access', hi: 'अनुमति' },
+  'nav.insights': { en: 'Insights', hi: 'जानकारी' },
+
+  'greet.morning': { en: 'Good morning', hi: 'सुप्रभात' },
+  'greet.afternoon': { en: 'Good afternoon', hi: 'नमस्कार' },
+  'greet.evening': { en: 'Good evening', hi: 'शुभ संध्या' },
+  'role.resident': { en: 'Kanpur resident', hi: 'कानपुर निवासी' },
+  'role.official': { en: 'Official (demo)', hi: 'अधिकारी (डेमो)' },
+
+  'home.heroResident': { en: 'Alerts in Kanpur', hi: 'कानपुर में अलर्ट' },
+  'home.heroResidentSub': { en: 'Demo alerts from city departments', hi: 'शहर के विभागों से डेमो अलर्ट' },
+  'home.heroOfficial': { en: 'Data exchange today', hi: 'आज का डेटा एक्सचेंज' },
+  'home.heroOfficialSub': { en: 'Datasets shared by departments (demo)', hi: 'विभागों द्वारा साझा डेटासेट (डेमो)' },
+  'home.statDepts': { en: 'Departments', hi: 'विभाग' },
+  'home.statOpen': { en: 'Open datasets', hi: 'खुले डेटासेट' },
+  'home.statPending': { en: 'Requests waiting', hi: 'रुके अनुरोध' },
+  'home.alertsNow': { en: 'Alerts now', hi: 'अभी के अलर्ट' },
+  'home.recentAudit': { en: 'Recent activity (audit log)', hi: 'हाल की गतिविधि (ऑडिट लॉग)' },
+  'home.status': { en: 'Service status', hi: 'सेवा की स्थिति' },
+
+  'qa.alerts': { en: 'Alerts', hi: 'अलर्ट' },
+  'qa.city': { en: 'City info', hi: 'शहर की जानकारी' },
+  'qa.data': { en: 'Open data', hi: 'खुला डेटा' },
+  'qa.help': { en: 'Help', hi: 'मदद' },
+  'qa.catalogue': { en: 'Catalogue', hi: 'कैटलॉग' },
+  'qa.access': { en: 'Access', hi: 'अनुमति' },
+  'qa.insights': { en: 'Insights', hi: 'जानकारी' },
+
+  'city.title': { en: 'Know your city', hi: 'अपने शहर को जानें' },
+  'city.note': { en: 'Example numbers only, not live. Real numbers need each department to share its data through the data exchange.', hi: 'सिर्फ़ उदाहरण के अंक, लाइव नहीं। असली अंकों के लिए हर विभाग को डेटा एक्सचेंज से अपना डेटा साझा करना होगा।' },
+  'city.beds': { en: 'Hospital beds free', hi: 'अस्पताल में खाली बेड' },
+  'city.bedsValue': { en: '{n} beds', hi: '{n} बेड' },
+  'city.power': { en: 'Power cuts today', hi: 'आज बिजली कटौती' },
+  'city.powerValue': { en: '{n} areas', hi: '{n} इलाके' },
+  'city.water': { en: 'Water supply', hi: 'पानी की सप्लाई' },
+  'city.air': { en: 'Air quality', hi: 'हवा की गुणवत्ता' },
+  'city.airValue': { en: 'AQI {aqi}', hi: 'AQI {aqi}' },
+  'city.rain': { en: 'Weather', hi: 'मौसम' },
+  'city.roads': { en: 'Roads closed', hi: 'बंद सड़कें' },
+  'city.roadsValue': { en: '{n} roads', hi: '{n} सड़कें' },
+  'city.drains': { en: 'Drain levels', hi: 'नालों का जलस्तर' },
+  'city.drainsValue': { en: 'Highest {pct}%', hi: 'सबसे ज़्यादा {pct}%' },
+  'city.bus': { en: 'Next city bus', hi: 'अगली सिटी बस' },
+  'city.busValue': { en: 'Route {r} in {m} min', hi: 'रूट {r}, {m} मिनट में' },
+  'city.waste': { en: 'Garbage van', hi: 'कूड़ा गाड़ी' },
+  'city.wasteValue': { en: '7–9 am', hi: 'सुबह 7–9' },
+  'city.grievance': { en: 'Top complaint', hi: 'मुख्य शिकायत' },
+  'city.hospitalLine': { en: '{free} free of {total}', hi: '{total} में से {free} खाली' },
+  'city.cutLine': { en: '{from}–{to}, {why}', hi: '{from}–{to}, {why}' },
+  'city.noCuts': { en: 'No planned cuts', hi: 'कोई तय कटौती नहीं' },
+  'city.aqiArea': { en: 'AQI by area', hi: 'इलाके के हिसाब से AQI' },
+  'city.complaints': { en: '{n} complaints', hi: '{n} शिकायतें' },
+  'city.busLine': { en: 'Route {r} at {stop}', hi: 'रूट {r}, {stop} पर' },
+  'city.mins': { en: '{m} min', hi: '{m} मिनट' },
+
+  'aqi.good': { en: 'Good', hi: 'अच्छी' },
+  'aqi.satisfactory': { en: 'Satisfactory', hi: 'संतोषजनक' },
+  'aqi.moderate': { en: 'Moderate', hi: 'मध्यम' },
+  'aqi.poor': { en: 'Poor', hi: 'खराब' },
+  'aqi.veryPoor': { en: 'Very poor', hi: 'बहुत खराब' },
+  'aqi.severe': { en: 'Severe', hi: 'गंभीर' },
+
+  'alert.flood': { en: 'Flood alert', hi: 'बाढ़ का अलर्ट' },
+  'alert.air': { en: 'Poor air alert', hi: 'खराब हवा का अलर्ट' },
+  'alert.power': { en: 'Power cut notice', hi: 'बिजली कटौती की सूचना' },
+  'alert.water': { en: 'Water supply notice', hi: 'पानी सप्लाई की सूचना' },
+  'alert.body.flood': { en: 'Drain water is at {pct}%. Roads nearby may fill with water.', hi: 'नाले का पानी {pct}% पर है। आस-पास की सड़कों पर पानी भर सकता है।' },
+  'alert.body.air': { en: 'AQI is above 200 here. Air is poor today.', hi: 'यहाँ AQI 200 से ऊपर है। आज हवा खराब है।' },
+  'alert.body.power': { en: 'Planned power cuts today for repair work.', hi: 'मरम्मत के लिए आज तय बिजली कटौती।' },
+  'alert.body.water': { en: 'Evening water supply may be late today.', hi: 'आज शाम पानी देर से आ सकता है।' },
+  'alert.high': { en: 'High', hi: 'ज़्यादा' },
+  'alert.medium': { en: 'Medium', hi: 'मध्यम' },
+  'alert.where': { en: 'Where', hi: 'कहाँ' },
+  'alert.what': { en: 'What to do', hi: 'क्या करें' },
+  'alert.source': { en: 'Made from the "{data}" data of {dept}', hi: '{dept} के "{data}" डेटा से बना' },
+  'alert.sourceOfficial': { en: 'Rule in the city intelligence layer, on dataset "{data}" ({dept}). A person checks before it is sent.', hi: 'सिटी इंटेलिजेंस लेयर का नियम, डेटासेट "{data}" ({dept}) पर। भेजने से पहले एक व्यक्ति जांचता है।' },
+  'alerts.note': { en: 'These are demo alerts to show how the app would work. They are not live.', hi: 'ये डेमो अलर्ट हैं, ताकि दिखे कि ऐप कैसे काम करेगा। ये लाइव नहीं हैं।' },
+  'tip.flood.1': { en: 'Do not walk or drive through deep water.', hi: 'गहरे पानी में न चलें, न गाड़ी चलाएँ।' },
+  'tip.flood.2': { en: 'Stay away from open drains and fallen wires.', hi: 'खुली नालियों और गिरे तारों से दूर रहें।' },
+  'tip.flood.3': { en: 'Keep your phone charged.', hi: 'फ़ोन चार्ज रखें।' },
+  'tip.air.1': { en: 'Avoid long walks or exercise outside.', hi: 'बाहर लंबी सैर या कसरत न करें।' },
+  'tip.air.2': { en: 'Wear a mask if you have to go out.', hi: 'बाहर जाना हो तो मास्क पहनें।' },
+  'tip.air.3': { en: 'Keep children and elders indoors.', hi: 'बच्चों और बुज़ुर्गों को घर में रखें।' },
+  'tip.power.1': { en: 'Charge your phone before the cut.', hi: 'कटौती से पहले फ़ोन चार्ज कर लें।' },
+  'tip.power.2': { en: 'Store some drinking water; pumps may stop.', hi: 'पीने का पानी भरकर रखें; पंप बंद हो सकते हैं।' },
+  'tip.power.3': { en: 'Switch off big appliances until power is steady.', hi: 'बिजली ठीक होने तक बड़े उपकरण बंद रखें।' },
+  'tip.water.1': { en: 'Fill water when supply comes in the morning.', hi: 'सुबह पानी आए तो भरकर रखें।' },
+  'tip.water.2': { en: 'Report leaking pipes to the helpline.', hi: 'पाइप लीक हो तो हेल्पलाइन पर बताएँ।' },
+
+  'data.titleResident': { en: 'Open data', hi: 'खुला डेटा' },
+  'data.subResident': { en: 'Data the city shares with everyone', hi: 'वह डेटा जो शहर सबके साथ साझा करता है' },
+  'data.titleOfficial': { en: 'Data catalogue', hi: 'डेटा कैटलॉग' },
+  'data.subOfficial': { en: '{n} datasets from {p} departments', hi: '{p} विभागों के {n} डेटासेट' },
+  'data.search': { en: 'Search data or department', hi: 'डेटा या विभाग खोजें' },
+  'data.all': { en: 'All', hi: 'सभी' },
+  'data.showing': { en: 'Showing {n}', hi: '{n} दिख रहे हैं' },
+  'data.none': { en: 'Nothing matches. Try another word.', hi: 'कुछ नहीं मिला। कोई और शब्द आज़माएँ।' },
+  'data.provider': { en: 'Shared by', hi: 'साझा करने वाला' },
+  'data.level': { en: 'Sharing level', hi: 'साझा स्तर' },
+  'data.type': { en: 'Kind of data', hi: 'डेटा का प्रकार' },
+  'data.fields': { en: 'What it contains', hi: 'इसमें क्या है' },
+  'data.api': { en: 'How apps read it (Open API)', hi: 'ऐप इसे कैसे पढ़ते हैं (ओपन API)' },
+  'data.consentNo': { en: 'Anyone can use this. No permission needed.', hi: 'कोई भी इस्तेमाल कर सकता है। अनुमति की ज़रूरत नहीं।' },
+  'data.consentYes': { en: 'Apps must ask the department and get permission first.', hi: 'ऐप को पहले विभाग से पूछकर अनुमति लेनी होगी।' },
+  'data.seeValues': { en: 'See the latest values', hi: 'ताज़ा अंक देखें' },
+  'label.public': { en: 'Public', hi: 'सार्वजनिक' },
+  'label.protected': { en: 'Protected', hi: 'सुरक्षित' },
+  'label.private': { en: 'Private', hi: 'निजी' },
+  'label.confidential': { en: 'Confidential', hi: 'गोपनीय' },
+  'label.public.desc': { en: 'Open to everyone.', hi: 'सबके लिए खुला।' },
+  'label.protected.desc': { en: 'Shared with apps the department approves.', hi: 'विभाग जिन ऐप को मंज़ूरी दे, उनके साथ।' },
+  'label.private.desc': { en: 'Only for named, approved users.', hi: 'सिर्फ़ नाम से मंज़ूर उपयोगकर्ताओं के लिए।' },
+  'label.confidential.desc': { en: 'Not shared without a written order.', hi: 'लिखित आदेश के बिना साझा नहीं।' },
+  'rtype.file': { en: 'File', hi: 'फ़ाइल' },
+  'rtype.table': { en: 'Table', hi: 'तालिका' },
+  'rtype.message': { en: 'Message', hi: 'संदेश' },
+  'rtype.messageStream': { en: 'Sensor stream', hi: 'सेंसर स्ट्रीम' },
+  'rtype.mediaStream': { en: 'Video stream', hi: 'वीडियो स्ट्रीम' },
+
+  'acc.title': { en: 'Access requests', hi: 'अनुमति अनुरोध' },
+  'acc.sub': { en: 'Apps asking to use protected data', hi: 'सुरक्षित डेटा मांगने वाले ऐप' },
+  'acc.pending': { en: 'Waiting for a decision', hi: 'फ़ैसले का इंतज़ार' },
+  'acc.decided': { en: 'Decided', hi: 'फ़ैसला हो चुका' },
+  'acc.none': { en: 'No requests waiting.', hi: 'कोई अनुरोध नहीं रुका।' },
+  'acc.wants': { en: 'wants "{data}"', hi: '"{data}" मांग रहा है' },
+  'acc.purpose': { en: 'Purpose: {p}', hi: 'उद्देश्य: {p}' },
+  'acc.approve': { en: 'Approve', hi: 'मंज़ूर करें' },
+  'acc.reject': { en: 'Reject', hi: 'नामंज़ूर करें' },
+  'acc.revoke': { en: 'Take back access', hi: 'अनुमति वापस लें' },
+  'acc.status.pending': { en: 'Waiting', hi: 'रुका' },
+  'acc.status.approved': { en: 'Approved', hi: 'मंज़ूर' },
+  'acc.status.rejected': { en: 'Rejected', hi: 'नामंज़ूर' },
+  'acc.status.revoked': { en: 'Access taken back', hi: 'अनुमति वापस' },
+  'acc.audit': { en: 'Audit log', hi: 'ऑडिट लॉग' },
+  'acc.auditNote': { en: 'Every decision is recorded. Demo: kept on this phone only.', hi: 'हर फ़ैसला दर्ज होता है। डेमो: सिर्फ़ इसी फ़ोन पर।' },
+  'acc.ev.requested': { en: '{c} asked for "{d}"', hi: '{c} ने "{d}" मांगा' },
+  'acc.ev.approved': { en: 'Approved: {c} → "{d}"', hi: 'मंज़ूर: {c} → "{d}"' },
+  'acc.ev.rejected': { en: 'Rejected: {c} → "{d}"', hi: 'नामंज़ूर: {c} → "{d}"' },
+  'acc.ev.revoked': { en: 'Access taken back: {c} → "{d}"', hi: 'अनुमति वापस: {c} → "{d}"' },
+  'acc.ev.reset': { en: 'Demo reset', hi: 'डेमो रीसेट' },
+  'acc.reset': { en: 'Reset demo', hi: 'डेमो रीसेट करें' },
+  'acc.confWarn': { en: 'Confidential data: approve only with a written order.', hi: 'गोपनीय डेटा: सिर्फ़ लिखित आदेश पर मंज़ूर करें।' },
+
+  'ins.title': { en: 'City insights', hi: 'शहर की जानकारी' },
+  'ins.sub': { en: 'Made by the city intelligence layer from shared data (demo)', hi: 'साझा डेटा से सिटी इंटेलिजेंस लेयर द्वारा बनी (डेमो)' },
+  'ins.aqi': { en: 'Air quality hotspots (AQI)', hi: 'खराब हवा वाले इलाके (AQI)' },
+  'ins.grievances': { en: 'Top complaints this week', hi: 'इस हफ़्ते की मुख्य शिकायतें' },
+  'ins.drains': { en: 'Drain water levels', hi: 'नालों का जलस्तर' },
+  'ins.labels': { en: 'Datasets by sharing level', hi: 'साझा स्तर के हिसाब से डेटासेट' },
+  'ins.note': { en: 'Example numbers to show the screens. Not real city data.', hi: 'स्क्रीन दिखाने के लिए उदाहरण अंक। शहर का असली डेटा नहीं।' },
+
+  'status.catalogue': { en: 'Catalogue', hi: 'कैटलॉग' },
+  'status.auth': { en: 'Permission service', hi: 'अनुमति सेवा' },
+  'status.resource': { en: 'Data server', hi: 'डेटा सर्वर' },
+  'status.up': { en: 'Working', hi: 'चालू' },
+  'status.note': { en: 'Demo status, not measured.', hi: 'डेमो स्थिति, मापी नहीं गई।' },
+
+  'help.title': { en: 'Help', hi: 'मदद' },
+  'res.emergency': { en: 'Emergency numbers', hi: 'आपातकालीन नंबर' },
+  'em.112': { en: 'Police / any emergency', hi: 'पुलिस / कोई भी आपात स्थिति' },
+  'em.101': { en: 'Fire', hi: 'आग / फ़ायर' },
+  'em.108': { en: 'Ambulance', hi: 'एम्बुलेंस' },
+  'help.complain': { en: 'Where to complain', hi: 'शिकायत कहाँ करें' },
+  'help.1912': { en: 'Electricity complaints (UP power helpline)', hi: 'बिजली की शिकायत (यूपी बिजली हेल्पलाइन)' },
+  'help.1076': { en: 'UP CM Helpline, any city problem', hi: 'मुख्यमंत्री हेल्पलाइन, शहर की कोई भी समस्या' },
+  'help.jansunwai': { en: 'UP online complaint portal (IGRS)', hi: 'यूपी ऑनलाइन शिकायत पोर्टल (जनसुनवाई)' },
+  'help.note': { en: 'These are public numbers. My Kanpur does not send your complaint anywhere.', hi: 'ये सार्वजनिक नंबर हैं। मेरा कानपुर आपकी शिकायत कहीं नहीं भेजता।' },
+  'help.about': { en: 'About this app', hi: 'इस ऐप के बारे में' },
+  'help.aboutBody': { en: 'My Kanpur is a prototype built from two public documents: the BIS Data Exchange Reference Architecture (2019 draft) and the City OS and City Intelligence Layer white paper (2023). Departments would share data through a data exchange; the app shows it to residents. All numbers here are demo.', hi: 'मेरा कानपुर दो सार्वजनिक दस्तावेज़ों से बना प्रोटोटाइप है: BIS डेटा एक्सचेंज रेफ़रेंस आर्किटेक्चर (2019 ड्राफ़्ट) और सिटी OS व सिटी इंटेलिजेंस लेयर व्हाइट पेपर (2023)। विभाग डेटा एक्सचेंज से डेटा साझा करेंगे; ऐप इसे निवासियों को दिखाता है। यहाँ के सभी अंक डेमो हैं।' },
+  'help.privacy': { en: 'Your data', hi: 'आपका डेटा' },
+  'help.privacyBody': { en: 'No sign-up, no name, no location. Your language, theme and role are saved only on this phone.', hi: 'न साइन-अप, न नाम, न लोकेशन। आपकी भाषा, थीम और भूमिका सिर्फ़ इसी फ़ोन पर सेव होती है।' },
+
+  'ask.title': { en: 'Ask My Kanpur', hi: 'मेरा कानपुर से पूछें' },
+  'ask.cta': { en: 'Speak to ask', hi: 'बोलकर पूछें' },
+  'ask.ctaHint': { en: '"How many beds are free in LLR?"', hi: '"LLR में कितने बेड खाली हैं?"' },
+  'ask.tapMic': { en: 'Tap the mic and speak', hi: 'माइक दबाएँ और बोलें' },
+  'ask.listening': { en: 'Listening… tap to stop', hi: 'सुन रहे हैं… रोकने के लिए दबाएँ' },
+  'ask.noMic': { en: 'Voice is not available in this browser. Please type your question.', hi: 'इस ब्राउज़र में आवाज़ नहीं चलती। कृपया लिखकर पूछें।' },
+  'ask.micDenied': { en: 'Microphone permission was refused. Please type your question.', hi: 'माइक की अनुमति नहीं मिली। कृपया लिखकर पूछें।' },
+  'ask.typeHere': { en: 'Or type your question', hi: 'या लिखकर पूछें' },
+  'ask.send': { en: 'Ask', hi: 'पूछें' },
+  'ask.heard': { en: 'We heard', hi: 'हमने सुना' },
+  'ask.tryAsking': { en: 'Try asking', hi: 'यह भी पूछें' },
+  'ask.ex1': { en: 'How many beds are free in LLR?', hi: 'LLR में कितने बेड खाली हैं?' },
+  'ask.ex2': { en: 'When is the power cut in Kidwai Nagar?', hi: 'किदवई नगर में बिजली कब कटेगी?' },
+  'ask.ex3': { en: 'When will water come?', hi: 'पानी कब आएगा?' },
+  'ask.ex4': { en: 'How is the air today?', hi: 'आज हवा कैसी है?' },
+  'ask.ex5': { en: 'Which roads are closed?', hi: 'कौन सी सड़कें बंद हैं?' },
+  'ask.ex6': { en: 'Emergency numbers', hi: 'आपातकालीन नंबर' },
+  'ask.hearAgain': { en: 'Hear again', hi: 'फिर से सुनें' },
+  'ask.openScreen': { en: 'Open this screen', hi: 'यह स्क्रीन खोलें' },
+  'ask.privacy': { en: 'Your question is read on this phone by fixed rules, not AI. My Kanpur does not store it. Your browser may use its own speech service to turn voice into text.', hi: 'आपका सवाल इसी फ़ोन पर तय नियमों से पढ़ा जाता है, AI से नहीं। मेरा कानपुर इसे सेव नहीं करता। आवाज़ को लिखने के लिए आपका ब्राउज़र अपनी सेवा इस्तेमाल कर सकता है।' },
+  'ask.demoSuffix': { en: 'This is a demo number, not real.', hi: 'यह डेमो अंक है, असली नहीं।' },
+  'ask.bedsOne': { en: '{name} has {n} beds free.', hi: '{name} में {n} बेड खाली हैं।' },
+  'ask.bedsAll': { en: '{n} beds are free across {h} government hospitals.', hi: '{h} सरकारी अस्पतालों में कुल {n} बेड खाली हैं।' },
+  'ask.power': { en: 'Power cuts today in {n} areas: {list}.', hi: 'आज {n} इलाकों में बिजली कटौती: {list}।' },
+  'ask.powerArea': { en: 'In {area} power will be off from {from} to {to} for {why}.', hi: '{area} में {from} से {to} तक {why} के लिए बिजली बंद रहेगी।' },
+  'ask.powerAreaNone': { en: 'No power cut is planned in {area} today.', hi: '{area} में आज कोई बिजली कटौती तय नहीं है।' },
+  'ask.water': { en: 'Water supply times: {times}.', hi: 'पानी आने का समय: {times}।' },
+  'ask.air': { en: 'Air quality index is {aqi}, {level}.', hi: 'हवा की गुणवत्ता (AQI) {aqi} है, {level}।' },
+  'ask.rain': { en: 'Weather: {what}.', hi: 'मौसम: {what}।' },
+  'ask.roads': { en: '{n} roads are closed: {list}.', hi: '{n} सड़कें बंद हैं: {list}।' },
+  'ask.drains': { en: 'Highest drain level: {name} at {pct}%.', hi: 'सबसे ऊँचा नाला: {name}, {pct}% पर।' },
+  'ask.bus': { en: 'Route {r} reaches {stop} in {m} minutes.', hi: 'रूट {r} की बस {m} मिनट में {stop} पहुँचेगी।' },
+  'ask.waste': { en: '{what}.', hi: '{what}।' },
+  'ask.grievance': { en: 'Top complaint this week: {what} ({n}).', hi: 'इस हफ़्ते की मुख्य शिकायत: {what} ({n})।' },
+  'ask.emergency': { en: 'Police or any emergency 112, fire 101, ambulance 108.', hi: 'पुलिस या कोई भी आपात स्थिति 112, आग 101, एम्बुलेंस 108।' },
+  'ask.who': { en: '{what} data comes from {dept}.', hi: '{what} का डेटा {dept} देता है।' },
+  'ask.opening': { en: 'Opening {what}.', hi: '{what} खोल रहे हैं।' },
+  'ask.unknown': { en: 'Sorry, I did not understand. Try asking about beds, power, water, air, rain, roads, buses or emergency numbers.', hi: 'माफ़ कीजिए, समझ नहीं आया। बेड, बिजली, पानी, हवा, बारिश, सड़क, बस या आपातकालीन नंबर के बारे में पूछें।' },
+  'screen.home': { en: 'Home', hi: 'होम' },
+  'screen.alerts': { en: 'Alerts', hi: 'अलर्ट' },
+  'screen.city': { en: 'Know your city', hi: 'अपने शहर को जानें' },
+  'screen.data': { en: 'open data', hi: 'खुला डेटा' },
+  'screen.help': { en: 'Help', hi: 'मदद' },
+} as const;
+
+type TranslationKey = keyof typeof translations;
+
+const LANG_KEY = 'mykanpur_lang';
+
+export function getLang(): Language {
+  // Hindi first: most Kanpur residents read Hindi. English is one tap away.
+  try {
+    return (localStorage.getItem(LANG_KEY) as Language) || 'hi';
+  } catch {
+    return 'hi';
+  }
+}
+
+export function setLang(lang: Language) {
+  localStorage.setItem(LANG_KEY, lang);
+  window.dispatchEvent(new Event('langchange'));
+}
+
+export function dateLocale(): string {
+  return getLang() === 'hi' ? 'hi-IN' : 'en-IN';
+}
+
+/** Translate a key; {name} parts are filled from vars. Unknown keys come back as the key. */
+export function t(key: string, vars?: Record<string, string | number>): string {
+  const entry = translations[key as TranslationKey];
+  let s: string = entry ? entry[getLang()] || entry.en : key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
+  return s;
+}
+
+export function hasKey(key: string): boolean {
+  return key in translations;
+}
+
+/** Pick the language half of a {en, hi} pair from the data files. */
+export function pick(n: { en: string; hi: string }): string {
+  return n[getLang()];
+}
