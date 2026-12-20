@@ -45,3 +45,10 @@ test("never claims to be live, official or certified", () => {
   const en = [...i18n.matchAll(/en:\s*'([^']*)'/g)].map((m) => m[1]).join(" ");
   assert.ok(!/\b(live data|official app|certified|government approved|real-time)\b/i.test(en));
 });
+
+test("security headers: strict CSP, and the mic is allowed for this site (Ask by voice)", () => {
+  const h = readFileSync(join(root, "public/_headers"), "utf8");
+  assert.match(h, /Permissions-Policy:.*microphone=\(self\)/);
+  assert.match(h, /Content-Security-Policy:.*default-src 'self'.*script-src 'self';/);
+  assert.match(h, /frame-ancestors 'none'/);
+});
