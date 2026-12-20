@@ -22,3 +22,6 @@ npm run build && npm run preview   # http://localhost:4173
 npm run check:flow                 # browser flow test (needs preview running + Playwright)
 npm run check:screens              # screenshots of every screen + accessibility scan (axe-core)
 ```
+
+## Android test app (APK)
+GitHub builds it (`.github/workflows/android.yml`, Capacitor 8, copied from RozanaPay). Every PR gets the APK as a build artifact; every change on `main` puts `My-Kanpur-test.apk` on the **android-test** release page. Install it on a phone (allow "install unknown apps"). In the app, voice uses Android's own speech service and voice (`@capacitor-community/speech-recognition`, `text-to-speech`), because the Android WebView has no Web Speech API. Icons/splash: `native-res/android/res/` (made with `@capacitor/assets` from the purple node icon).
