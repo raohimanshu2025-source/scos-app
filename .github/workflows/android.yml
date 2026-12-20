@@ -1,0 +1,73 @@
+name: Android build
+
+# Builds the My Kanpur Android test app on GitHub's servers (no Android Studio needed),
+# copied from RozanaPay's android.yml.
+# - Every pull request and every change on main: a debug APK as a build artifact.
+# - On main (or "Run workflow"): the same APK on the fixed "android-test" release page,
+#   so it can be downloaded straight onto a phone.
+# Prototype with demo data: not signed for Google Play.
+permissions:
+  contents: write   # to publish the test APK on the "android-test" release page
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+      - name: Create Android project
+        run: |
+          [ -d android ] || npx cap add android
+          M=android/app/src/main/AndroidManifest.xml
+          # Microphone for "Ask by voice" (the speech plugin also adds RECORD_AUDIO)
+          grep -q MODIFY_AUDIO_SETTINGS $M || sed -i 's#<application#<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application#' $M
+          # Shrink the page when the keyboard opens so the typed question box stays visible.
+          grep -q windowSoftInputMode $M || sed -i 's#<activity#<activity android:windowSoftInputMode="adjustResize"#' $M
+          # Version: build number from the GitHub run, so every build is higher
+          sed -i "s/versionCode [0-9]*/versionCode ${GITHUB_RUN_NUMBER}/" android/app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"0.1.${GITHUB_RUN_NUMBER}\"/" android/app/build.gradle
+          # My Kanpur icon and splash, replacing Capacitor's defaults
+          cp -r native-res/android/res/. android/app/src/main/res/
+          npx cap sync android
+
+      - name: Build debug APK (for testing on a phone)
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: List the permissions the app asks for
+        run: |
+          AAPT=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt
+          $AAPT dump permissions android/app/build/outputs/apk/debug/app-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-kanpur-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish test APK
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk My-Kanpur-test.apk
+          gh release view android-test >/dev/null 2>&1 || \
+            gh release create android-test --prerelease --title "My Kanpur test app (Android, prototype)" \
+              --notes "Prototype with demo data. Not for Google Play. Updated automatically on every change to main."
+          gh release upload android-test My-Kanpur-test.apk --clobber

@@ -29,3 +29,6 @@ Look and checks copy the RozanaPay app (repo `raohimanshu2025-source/daily-flow`
 
 ## Checks before a PR
 `npm test`, `npm run typecheck`, `npm run build`, then `npm run preview` + `npm run check:flow` + `npm run check:screens` (0 axe violations).
+
+## Android app
+`capacitor.config.ts` (appId `in.mykanpur.prototype`), `.github/workflows/android.yml` builds a debug APK (artifact on PRs, "android-test" release on main). `android/` is generated in CI, not committed. Speech in `src/lib/speech.ts` switches to the native plugins when `Capacitor.isNativePlatform()`. The service worker is off in the app.
