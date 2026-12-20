@@ -9,6 +9,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { parse } from "@/lib/ask";
 import { answer, Answer } from "@/lib/ask-answer";
 
+import { useCityNow } from "@/hooks/use-city-now";
 import { createRecognition, recognitionSupported, speak } from "@/lib/speech";
 
 const EXAMPLES = ["ask.ex1", "ask.ex2", "ask.ex3", "ask.ex4", "ask.ex5", "ask.ex6"];
@@ -24,9 +25,10 @@ export default function Ask() {
   const [ans, setAns] = useState<Answer | null>(null);
   const recRef = useRef<ReturnType<typeof createRecognition>>(null);
   const supported = recognitionSupported();
+  const feed = useCityNow();
 
   const ask = (q: string, viaVoice: boolean) => {
-    const a = answer(parse(q));
+    const a = answer(parse(q), feed);
     setAns(a);
     if (viaVoice) setHeard(q);
     speak(a.text);

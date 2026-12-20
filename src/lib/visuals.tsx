@@ -18,11 +18,4 @@ export const labelStyle: Record<Label, string> = {
 export const alertDomain = { flood: "flood", air: "air", power: "power", water: "water" } as const;
 
 /** CPCB AQI bands. */
-export function aqiBand(aqi: number): string {
-  if (aqi <= 50) return "aqi.good";
-  if (aqi <= 100) return "aqi.satisfactory";
-  if (aqi <= 200) return "aqi.moderate";
-  if (aqi <= 300) return "aqi.poor";
-  if (aqi <= 400) return "aqi.veryPoor";
-  return "aqi.severe";
-}
+export { aqiLevelKey as aqiBand } from "./aqi";
