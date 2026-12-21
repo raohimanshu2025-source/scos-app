@@ -50,6 +50,25 @@ const cases: [string, object][] = [
   ["मदद खोलो", { kind: "open", screen: "help" }],
   ["hello", { kind: "unknown" }],
   ["", { kind: "unknown" }],
+  // Pilot-ready additions: Hinglish, more areas and hospital names
+  ["medical college me kitne bed khali hai", { kind: "beds", hospital: "llr" }],
+  ["उरसला में बेड", { kind: "beds", hospital: "ursula" }],
+  ["naubasta me light kab aayegi", { kind: "power", area: "naubasta" }],
+  ["चकेरी में बिजली कटौती", { kind: "power", area: "chakeri" }],
+  ["yashoda nagar bijli", { kind: "power", area: "yashoda" }],
+  ["kesco current kab aayega", { kind: "power" }],
+  ["aaj hawa kaisi hai", { kind: "air" }],
+  ["pradushan kitna hai", { kind: "air" }],
+  ["aaj garmi hai kya", { kind: "rain" }],
+  ["आज ठंड कितनी है", { kind: "rain" }],
+  ["paani supply kab hogi", { kind: "water" }],
+  ["jalkal ka pani", { kind: "water" }],
+  ["nala bhar gaya kya", { kind: "drains" }],
+  ["kuda gadi kab aayegi", { kind: "waste" }],
+  ["shikayat kaise kare", { kind: "grievance" }],
+  ["damkal ka number", { kind: "emergency" }],
+  ["sadak band hai kya", { kind: "roads" }],
+  ["आगे का रास्ता", { kind: "roads" }],
 ];
 
 for (const [q, want] of cases) {

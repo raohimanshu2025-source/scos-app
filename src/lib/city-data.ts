@@ -10,8 +10,8 @@ export type PowerCut = { area: string; from: string; to: string; reason: Named }
 export type RoadClosure = { road: Named; reason: Named };
 
 export const HOSPITALS: Hospital[] = [
-  { id: "llr", name: { en: "LLR (Hallet) Hospital", hi: "एलएलआर (हैलट) अस्पताल" }, aliases: ["llr", "hallet", "hallett", "halat", "हैलट", "हैलेट", "एलएलआर", "लाला लाजपत राय"], bedsFree: 18, bedsTotal: 1100 },
-  { id: "ursula", name: { en: "Ursula Horsman Hospital", hi: "उर्सला अस्पताल" }, aliases: ["ursula", "urshala", "उर्सला"], bedsFree: 9, bedsTotal: 400 },
+  { id: "llr", name: { en: "LLR (Hallet) Hospital", hi: "एलएलआर (हैलट) अस्पताल" }, aliases: ["llr", "hallet", "hallett", "halat", "हैलट", "हैलेट", "एलएलआर", "लाला लाजपत राय", "gsvm", "medical college", "मेडिकल कॉलेज", "जीएसवीएम"], bedsFree: 18, bedsTotal: 1100 },
+  { id: "ursula", name: { en: "Ursula Horsman Hospital", hi: "उर्सला अस्पताल" }, aliases: ["ursula", "urshala", "ursla", "horsman", "उर्सला", "उरसला"], bedsFree: 9, bedsTotal: 400 },
   { id: "kanshiram", name: { en: "Kanshiram Hospital", hi: "कांशीराम अस्पताल" }, aliases: ["kanshiram", "kashiram", "kanshi ram", "कांशीराम", "काशीराम"], bedsFree: 7, bedsTotal: 300 },
   { id: "kpm", name: { en: "KPM Hospital", hi: "केपीएम अस्पताल" }, aliases: ["kpm", "केपीएम"], bedsFree: 5, bedsTotal: 150 },
   { id: "lps", name: { en: "LPS Cardiology Institute", hi: "एलपीएस हृदय रोग संस्थान" }, aliases: ["lps", "cardiology", "hriday", "एलपीएस", "हृदय", "ह्रदय"], bedsFree: 3, bedsTotal: 250 },
@@ -19,8 +19,8 @@ export const HOSPITALS: Hospital[] = [
 
 /** Kanpur areas the app can recognise in a question (English and Hindi spellings). */
 export const AREAS: { id: string; name: Named; aliases: string[] }[] = [
-  { id: "kidwai", name: { en: "Kidwai Nagar", hi: "किदवई नगर" }, aliases: ["kidwai", "किदवई"] },
-  { id: "govind", name: { en: "Govind Nagar", hi: "गोविंद नगर" }, aliases: ["govind nagar", "govindnagar", "गोविंद नगर", "गोविन्द नगर"] },
+  { id: "kidwai", name: { en: "Kidwai Nagar", hi: "किदवई नगर" }, aliases: ["kidwai", "kidvai", "किदवई"] },
+  { id: "govind", name: { en: "Govind Nagar", hi: "गोविंद नगर" }, aliases: ["govind nagar", "govindnagar", "govind", "गोविंद नगर", "गोविन्द नगर", "गोविंद"] },
   { id: "swaroop", name: { en: "Swaroop Nagar", hi: "स्वरूप नगर" }, aliases: ["swaroop", "swarup", "स्वरूप"] },
   { id: "kakadeo", name: { en: "Kakadeo", hi: "काकादेव" }, aliases: ["kakadeo", "kakadev", "काकादेव"] },
   { id: "kalyanpur", name: { en: "Kalyanpur", hi: "कल्याणपुर" }, aliases: ["kalyanpur", "कल्याणपुर"] },
@@ -29,6 +29,22 @@ export const AREAS: { id: string; name: Named; aliases: string[] }[] = [
   { id: "jajmau", name: { en: "Jajmau", hi: "जाजमऊ" }, aliases: ["jajmau", "जाजमऊ"] },
   { id: "shastri", name: { en: "Shastri Nagar", hi: "शास्त्री नगर" }, aliases: ["shastri", "शास्त्री"] },
   { id: "civil", name: { en: "Civil Lines", hi: "सिविल लाइंस" }, aliases: ["civil lines", "सिविल लाइन"] },
+  { id: "naubasta", name: { en: "Naubasta", hi: "नौबस्ता" }, aliases: ["naubasta", "नौबस्ता"] },
+  { id: "chakeri", name: { en: "Chakeri", hi: "चकेरी" }, aliases: ["chakeri", "चकेरी"] },
+  { id: "shyam", name: { en: "Shyam Nagar", hi: "श्याम नगर" }, aliases: ["shyam nagar", "श्याम नगर"] },
+  { id: "rawatpur", name: { en: "Rawatpur", hi: "रावतपुर" }, aliases: ["rawatpur", "रावतपुर"] },
+  { id: "gwaltoli", name: { en: "Gwaltoli", hi: "ग्वालटोली" }, aliases: ["gwaltoli", "ग्वालटोली"] },
+  { id: "arya", name: { en: "Arya Nagar", hi: "आर्य नगर" }, aliases: ["arya nagar", "आर्य नगर"] },
+  { id: "harsh", name: { en: "Harsh Nagar", hi: "हर्ष नगर" }, aliases: ["harsh nagar", "हर्ष नगर"] },
+  { id: "yashoda", name: { en: "Yashoda Nagar", hi: "यशोदा नगर" }, aliases: ["yashoda", "यशोदा"] },
+  { id: "vikas", name: { en: "Vikas Nagar", hi: "विकास नगर" }, aliases: ["vikas nagar", "विकास नगर"] },
+  { id: "azad", name: { en: "Azad Nagar", hi: "आज़ाद नगर" }, aliases: ["azad nagar", "आजाद नगर"] },
+  { id: "fazalganj", name: { en: "Fazalganj", hi: "फ़ज़लगंज" }, aliases: ["fazalganj", "फजलगंज"] },
+  { id: "juhi", name: { en: "Juhi", hi: "जूही" }, aliases: ["juhi", "जूही", "जुही"] },
+  { id: "lalbangla", name: { en: "Lal Bangla", hi: "लाल बंगला" }, aliases: ["lal bangla", "लाल बंगला"] },
+  { id: "bithoor", name: { en: "Bithoor", hi: "बिठूर" }, aliases: ["bithoor", "bithur", "बिठूर"] },
+  { id: "nawabganj", name: { en: "Nawabganj", hi: "नवाबगंज" }, aliases: ["nawabganj", "नवाबगंज"] },
+  { id: "sisamau", name: { en: "Sisamau", hi: "सीसामऊ" }, aliases: ["sisamau", "सीसामऊ"] },
 ];
 
 export const POWER_CUTS: PowerCut[] = [

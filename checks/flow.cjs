@@ -17,6 +17,33 @@ const nav = { waitUntil: 'commit' };
   await p.waitForURL('**/home', nav);
   ok('resident door opens Home (Hindi first)');
 
+  // First-open guide: 3 steps, then never again
+  const dlg = p.getByRole('dialog');
+  await dlg.waitFor();
+  assert.match(await dlg.innerText(), /कदम 1 \/ 3/);
+  await p.getByRole('button', { name: 'आगे' }).click();
+  await p.getByRole('button', { name: 'आगे' }).click();
+  await p.getByRole('button', { name: 'शुरू करें' }).click();
+  assert.equal(await p.getByRole('dialog').count(), 0);
+  await p.reload();
+  await p.getByText('शहर की जीवन-रेखाएँ').waitFor();
+  assert.equal(await p.getByRole('dialog').count(), 0);
+  ok('first-open guide shows 3 steps once, and not again after reload');
+
+  await p.goto(BASE + '/help');
+  await p.getByRole('button', { name: 'गाइड फिर से देखें' }).click();
+  await p.getByRole('dialog').waitFor();
+  await p.getByRole('button', { name: 'छोड़ें' }).first().click();
+  ok('Help can show the guide again');
+
+  await p.context().setOffline(true);
+  await p.goto(BASE + '/help', { waitUntil: 'commit' }).catch(() => {});
+  await p.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await p.getByText('इंटरनेट नहीं है').waitFor();
+  await p.context().setOffline(false);
+  await p.evaluate(() => window.dispatchEvent(new Event('online')));
+  ok('offline notice shows when the internet goes away');
+
   await p.goto(BASE + '/ask');
   await p.getByPlaceholder('या लिखकर पूछें').fill('LLR में कितने बेड खाली हैं');
   await p.getByRole('button', { name: 'पूछें' }).click();
@@ -35,8 +62,11 @@ const nav = { waitUntil: 'commit' };
   await p.waitForURL('**/home', nav);
   await p.goto(BASE + '/access');
   await p.getByRole('button', { name: 'मंज़ूर करें' }).first().click();
+  // Wait for the screen to update before counting (count() alone does not wait: this raced before).
+  await p.getByText('मंज़ूर: स्वच्छ वार्ड NGO').waitFor();
   assert.equal(await p.getByText('मंज़ूर: स्वच्छ वार्ड NGO').count(), 1);
   await p.reload();
+  await p.getByText('मंज़ूर: स्वच्छ वार्ड NGO').waitFor();
   assert.equal(await p.getByText('मंज़ूर: स्वच्छ वार्ड NGO').count(), 1);
   ok('official approves a request; it is in the audit log and survives a reload');
 
@@ -51,7 +81,8 @@ const nav = { waitUntil: 'commit' };
     'api.open-meteo.com': { current: { time: '2026-12-21T03:45', temperature_2m: 9.6, relative_humidity_2m: 88, precipitation: 0, weather_code: 45 }, daily: { precipitation_probability_max: [70], precipitation_sum: [2.4] } },
     'air-quality-api.open-meteo.com': { current: { time: '2026-12-21T03:00', pm2_5: 120, pm10: 180 }, hourly: { time: hours, pm2_5: hours.map(() => 75), pm10: hours.map(() => 150) } },
   };
-  const real = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  const seen = async (ctx) => { await ctx.addInitScript(() => localStorage.setItem('mykanpur_guide_v1', 'done')); return ctx; };
+  const real = await (await seen(await browser.newContext({ viewport: { width: 390, height: 844 } }))).newPage();
   real.on('pageerror', (e) => errors.push(e.message));
   await real.route(/open-meteo\.com/, (r) => r.fulfill({ json: fake[new URL(r.request().url()).host], headers: { 'access-control-allow-origin': '*' } }));
   await real.goto(BASE + '/');
@@ -72,7 +103,7 @@ const nav = { waitUntil: 'commit' };
   assert.doesNotMatch(said, /डेमो अंक/);
   ok('asking about air answers with the real estimate and names the source');
 
-  const off = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  const off = await (await seen(await browser.newContext({ viewport: { width: 390, height: 844 } }))).newPage();
   off.on('pageerror', (e) => errors.push(e.message));
   await off.route(/open-meteo\.com/, (r) => r.abort());
   await off.goto(BASE + '/');

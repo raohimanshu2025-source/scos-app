@@ -4,7 +4,7 @@ const path = require('path');
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const OUT = process.argv[2] || 'screenshots';
 const BASE = process.env.BASE || 'http://localhost:4173';
-const resident = ['/home', '/alerts', '/alerts/A1', '/city', '/city?focus=beds&h=llr', '/data', '/data/hospital-beds', '/help', '/ask'];
+const resident = ['/home', '/home?guide=1', '/alerts', '/alerts/A1', '/city', '/city?focus=beds&h=llr', '/data', '/data/hospital-beds', '/help', '/ask'];
 const official = ['/home', '/alerts', '/alerts/A1', '/data', '/data/cctv-junctions', '/access', '/insights', '/ask'];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -20,7 +20,7 @@ const official = ['/home', '/alerts', '/alerts/A1', '/data', '/data/cctv-junctio
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale, locale: lang === 'hi' ? 'hi-IN' : 'en-IN' });
     await ctx.addInitScript(([r, l, th]) => {
       if (r) localStorage.setItem('mykanpur_role', r); else localStorage.removeItem('mykanpur_role');
-      localStorage.setItem('mykanpur_lang', l); localStorage.setItem('mykanpur_theme', th);
+      localStorage.setItem('mykanpur_lang', l); localStorage.setItem('mykanpur_theme', th); localStorage.setItem('mykanpur_guide_v1', 'done');
     }, [role, lang, theme]);
     // Fixed Open-Meteo answers, so screens show the real weather + air layout without the network.
     await ctx.route(/open-meteo\.com/, (rt) => rt.fulfill({ json: FAKE_FEED[new URL(rt.request().url()).host], headers: { 'access-control-allow-origin': '*' } }));

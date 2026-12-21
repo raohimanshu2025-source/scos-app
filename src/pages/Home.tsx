@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Siren, Building2, Database, LifeBuoy, KeyRound, BarChart3, Moon, Sun, LogOut, ChevronRight, Mic,
@@ -7,6 +8,7 @@ import {
 import MobileLayout from "@/components/MobileLayout";
 import KnowCity from "@/components/KnowCity";
 import Lifelines from "@/components/Lifelines";
+import FirstGuide, { guideSeen } from "@/components/FirstGuide";
 import AlertCard from "@/components/AlertCard";
 import { EmergencyNumbers } from "@/components/ResidentHelp";
 import { t, pick } from "@/lib/i18n";
@@ -25,6 +27,9 @@ const fadeUp = { hidden: { opacity: 0, y: 15 }, show: { opacity: 1, y: 0, transi
 
 export default function Home() {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const [guide, setGuide] = useState(() => params.get("guide") === "1" || !guideSeen());
+  const closeGuide = () => { setGuide(false); if (params.get("guide")) setParams({}, { replace: true }); };
   const { lang, toggle: toggleLang } = useLanguage();
   const { theme, toggle: toggleTheme } = useTheme();
   const official = useRole() === "official";
@@ -233,6 +238,7 @@ export default function Home() {
           <motion.div variants={fadeUp} className="mb-2"><EmergencyNumbers /></motion.div>
         )}
       </motion.div>
+      <FirstGuide open={guide} onClose={closeGuide} />
     </MobileLayout>
   );
 }
