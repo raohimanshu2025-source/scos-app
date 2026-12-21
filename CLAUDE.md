@@ -20,6 +20,7 @@ Look and checks copy the RozanaPay app (repo `raohimanshu2025-source/daily-flow`
 7. Residents see only `public` datasets; `/access` and `/insights` are officials only.
 8. Ask (voice/text) is fixed word lists on the phone, no AI, nothing stored. Add tests in `tests/ask.test.mts` for new phrases.
 9. When you add a feature, add its document points to `docs/DOCUMENT_MAP.md`.
+10. City lifelines board (`src/lib/lifelines.ts`, Home): FEMA Community Lifelines style, owner's choice 21 Dec 2026, outside the two documents. Display only, demo, fixed rules; grey = no data. No thesis content in it.
 
 ## Map
 - `src/pages/` Welcome, Home (both roles), Alerts, AlertDetail, City, Data, DatasetDetail, Access, Insights, Help, Ask
