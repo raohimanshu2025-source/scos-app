@@ -24,18 +24,18 @@ export function normalize(s: string): string {
 }
 
 const W = {
-  beds: ["bed", "beds", "बेड", "बिस्तर", "icu"],
-  hospital: ["hospital", "अस्पताल", "हॉस्पिटल", "हास्पिटल", "aspatal"],
-  power: ["power", "electricity", "bijli", "light", "बिजली", "लाइट", "कटौती", "बत्ती"],
-  water: ["water", "pani", "paani", "पानी", "जल सप्लाई", "नल"],
-  air: ["air", "aqi", "pollution", "हवा", "प्रदूषण", "धुआं"],
-  rain: ["rain", "weather", "baarish", "barish", "बारिश", "मौसम", "बरसात"],
-  roads: ["road", "roads", "traffic", "jam", "सड़क", "सडक", "रोड", "जाम", "ट्रैफिक", "रास्ता", "रास्ते"],
-  emergency: ["emergency", "ambulance", "police", "helpline", "एम्बुलेंस", "एंबुलेंस", "पुलिस", "आपात", "हेल्पलाइन", "इमरजेंसी", "fire brigade", "फायर ब्रिगेड", "number", "नंबर"],
-  drains: ["drain", "drains", "flood", "waterlog", "नाला", "नाले", "नाली", "बाढ़", "जलभराव"],
-  bus: ["bus", "buses", "बस"],
-  waste: ["garbage", "waste", "kooda", "kachra", "कूड़ा", "कूडा", "कचरा"],
-  grievance: ["complaint", "complaints", "grievance", "शिकायत"],
+  beds: ["bed", "beds", "बेड", "बिस्तर", "icu", "bistar", "palang"],
+  hospital: ["hospital", "अस्पताल", "हॉस्पिटल", "हास्पिटल", "aspatal", "aspataal", "doctor", "डॉक्टर"],
+  power: ["power", "electricity", "bijli", "bijlee", "light", "current", "बिजली", "लाइट", "कटौती", "बत्ती", "करंट", "kesco", "केस्को"],
+  water: ["water", "pani", "paani", "पानी", "जल सप्लाई", "नल", "supply", "सप्लाई", "jal kal", "jalkal", "जलकल"],
+  air: ["air", "aqi", "pollution", "smog", "hawa", "pradushan", "हवा", "प्रदूषण", "धुआं", "धुंआ", "स्मॉग"],
+  rain: ["rain", "weather", "temperature", "baarish", "barish", "mausam", "garmi", "sardi", "thand", "बारिश", "मौसम", "बरसात", "तापमान", "गर्मी", "सर्दी", "ठंड"],
+  roads: ["road", "roads", "traffic", "jam", "sadak", "sadkein", "rasta", "सड़क", "सडक", "रोड", "जाम", "ट्रैफिक", "रास्ता", "रास्ते"],
+  emergency: ["emergency", "ambulance", "police", "helpline", "एम्बुलेंस", "एंबुलेंस", "पुलिस", "आपात", "हेल्पलाइन", "इमरजेंसी", "fire brigade", "फायर ब्रिगेड", "damkal", "दमकल", "number", "नंबर"],
+  drains: ["drain", "drains", "flood", "waterlog", "nala", "naala", "naali", "badh", "baadh", "jalbharav", "नाला", "नाले", "नाली", "बाढ़", "जलभराव"],
+  bus: ["bus", "buses", "बस", "city bus", "सिटी बस"],
+  waste: ["garbage", "waste", "trash", "kooda", "kuda", "kachra", "कूड़ा", "कूडा", "कचरा", "कूड़ागाड़ी"],
+  grievance: ["complaint", "complaints", "grievance", "shikayat", "शिकायत"],
   who: ["who", "which department", "responsible", "handles", "कौन देखता", "कौन देता", "किसकी", "किसका", "विभाग", "जिम्मेदार", "जिम्मेदारी"],
   open: ["open", "show", "go to", "खोलो", "खोलें", "दिखाओ", "दिखाएं", "दिखाइए"],
 };
@@ -56,7 +56,7 @@ const DOMAINS: [string, string[]][] = [
 const SCREENS: [Extract<Intent, { kind: "open" }>["screen"], string[]][] = [
   ["alerts", ["alert", "alerts", "अलर्ट"]],
   ["data", ["open data", "data", "डेटा"]],
-  ["help", ["help", "मदद"]],
+  ["help", ["help", "madad", "मदद"]],
   ["city", ["city", "शहर"]],
   ["home", ["home", "होम"]],
 ];

@@ -1,12 +1,13 @@
 import { ReactNode, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Home, Siren, Building2, Database, LifeBuoy, KeyRound, BarChart3, Mic, Volume2, X } from "lucide-react";
+import { Home, Siren, Building2, Database, LifeBuoy, KeyRound, BarChart3, Mic, Volume2, X, WifiOff } from "lucide-react";
 import { useRole } from "@/hooks/use-role";
 import { speak, stopSpeaking } from "@/lib/speech";
 import { t } from "@/lib/i18n";
 import { useLanguage } from "@/hooks/use-language";
 import DemoBanner from "@/components/DemoBanner";
+import { useOnline } from "@/hooks/use-online";
 
 const residentNav = [
   { path: "/home", icon: Home, labelKey: "nav.home" },
@@ -29,6 +30,7 @@ export default function MobileLayout({ children, hideMic = false }: { children: 
   const location = useLocation();
   const navigate = useNavigate();
   const navItems = useRole() === "official" ? officialNav : residentNav;
+  const online = useOnline();
   // Answer from "Ask" that opened this screen: shown on top until closed.
   const [answer, setAnswer] = useState<string | null>(null);
   useEffect(() => {
@@ -39,6 +41,11 @@ export default function MobileLayout({ children, hideMic = false }: { children: 
   return (
     <div className="min-h-screen bg-background flex flex-col max-w-md mx-auto relative">
       <DemoBanner />
+      {!online && (
+        <div role="status" className="bg-muted text-foreground text-xs font-bold px-4 py-2 flex items-center gap-2 border-b border-border">
+          <WifiOff className="h-4 w-4 shrink-0" aria-hidden />{t("offline.banner")}
+        </div>
+      )}
       {answer && (
         <div className="mx-5 mt-3 bg-card rounded-2xl p-3.5 shadow-elevated border border-primary/40 flex gap-3" role="status" aria-live="polite">
           <div className="w-9 h-9 rounded-xl gradient-hero flex items-center justify-center shrink-0"><Volume2 className="h-4 w-4 text-white" aria-hidden /></div>
