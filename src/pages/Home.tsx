@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import KnowCity from "@/components/KnowCity";
+import Lifelines from "@/components/Lifelines";
 import AlertCard from "@/components/AlertCard";
 import { EmergencyNumbers } from "@/components/ResidentHelp";
 import { t, pick } from "@/lib/i18n";
@@ -163,6 +164,9 @@ export default function Home() {
         </motion.button>
 
         {!official && <motion.div variants={fadeUp}><KnowCity /></motion.div>}
+
+        {/* City lifelines (FEMA Community Lifelines style, demo, display only) */}
+        <motion.div variants={fadeUp}><Lifelines /></motion.div>
 
         {/* Alerts */}
         <motion.div variants={fadeUp} className="mb-5">
